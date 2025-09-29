@@ -1,0 +1,439 @@
+{
+  "name": "Automate Email Sending",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "1f9c8cc5-5adf-489b-a8d8-fdee84ebb4fb",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -500,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.Status}}",
+              "operation": "notEqual",
+              "value2": "Sent"
+            },
+            {
+              "value1": "={{ $json['Email ID'].match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/) !== null}}",
+              "value2": "={{ true }}"
+            }
+          ]
+        }
+      },
+      "id": "3ead6eaf-581a-4f5b-8430-e7494a8dca0e",
+      "name": "Filter Unsent Emails",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        240,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y",
+          "mode": "list",
+          "cachedResultName": "Emails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Filter Unsent Emails').item.json.row_number }}",
+            "Status": "={{ \"Sent\" }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "997103a4-bf97-4d47-bcbd-c4fa3f58f710",
+      "name": "Update Status to Sent",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        920,
+        60
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7IAactNvhd2vaOIm",
+          "name": "Yawar Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y",
+          "mode": "list",
+          "cachedResultName": "Emails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "Status": "={{ \"Failed\" }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c63f65b6-ec46-451e-ac37-efca14e1fb2e",
+      "name": "Update Status to Failed",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        600,
+        320
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7IAactNvhd2vaOIm",
+          "name": "Yawar Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Add row number for updating status later\nfor (let i = 0; i < items.length; i++) {\n  items[i].json.row_number = i + 2; // +2 because row 1 is headers and array is 0-indexed\n}\n\nreturn items;"
+      },
+      "id": "001b51a2-fb1c-47e3-8f34-6ad8550ef96d",
+      "name": "Add Row Numbers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -20,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "syedyawara37@gmail.com",
+        "toEmail": "={{ $json['Email ID'] }}",
+        "subject": "Offer Letter: Code Generation AI/ML Internship Program",
+        "emailFormat": "html",
+        "html": "=<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Congratulations - AI/ML Internship Program</title>\n</head>\n<body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f9f9f9; padding: 20px;\">\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width: 600px; margin: auto; background-color: #ffffff; padding: 30px; border-radius: 6px; box-shadow: 0 0 10px rgba(0,0,0,0.05);\">\n    <tr>\n      <td>\n        <p>Dear {{ $json['Full Name'] }},</p>\n\n        <h2 style=\"color: #2c3e50;\">Congratulations!</h2>\n\n        <p>\n          We are pleased to offer you a spot in the <strong>AI/ML Internship Program</strong> hosted by <strong>Code Generation</strong>.\n          Your selection is based on your performance in the assessment, and we’re excited to have you on board as part of this skill-building journey.\n        </p>\n\n        <h3 style=\"color: #2c3e50;\">Program Details:</h3>\n        <p>\n          <strong>Skill Track:</strong> Artificial Intelligence / Machine Learning<br><br>\n\n          <strong>Start Date:</strong> 16th July 2025<br><br>\n\n          <strong>Schedule:</strong><br>\n          Wednesdays: 7:00 PM to 8:30 PM (PKT)<br>\n          Sundays: 2:00 PM to 3:30 PM (PKT)<br><br>\n\n          <strong>Duration:</strong> 8 Weeks<br><br>\n\n          <strong>Assignments:</strong> Weekly assignments will be shared to reinforce concepts and assess your learning.\n        </p>\n\n        <h3 style=\"color: #2c3e50;\">Attendance Policy:</h3>\n        <p>\n          Please note that attendance is critical. Missing more than two sessions will result in disqualification from receiving the completion certificate.\n        </p>\n\n        <h3 style=\"color: #2c3e50;\">Stay Connected:</h3>\n        <p>\n          To stay updated and interact with your peers and mentors:<br>\n          🔗 <a href=\"https://lnkd.in/dQ3Gz_cT\" target=\"_blank\">Join our Community Channel</a><br>\n          🔗 <a href=\"https://www.linkedin.com/company/code-generation-pvt-ltd\" target=\"_blank\">Follow us on LinkedIn</a>\n        </p>\n\n        <p>\n          We look forward to seeing you grow through this internship and can’t wait to witness your progress in the field of AI and ML.\n        </p>\n\n        <p>Welcome aboard!</p>\n\n        <p>\n          Warm regards,<br>\n          <strong>Team Code Generation</strong><br>\n          <a href=\"mailto:info@codegeneration.co\">info@codegeneration.co</a>\n        </p>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n",
+        "options": {}
+      },
+      "id": "8622312e-0905-4f8d-b9cd-cf004fde76ad",
+      "name": "Send email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [
+        460,
+        40
+      ],
+      "webhookId": "644679f5-8cc3-4155-9ef5-d87c505bb72a",
+      "credentials": {
+        "smtp": {
+          "id": "Co3jYoT23G7djyE3",
+          "name": "Gmail SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Email Automation Partner \n**Configure SMTP\n**Email\n**Password\n**Email Template",
+        "height": 580,
+        "width": 1900,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -600,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "49549883-2e44-4cf6-993d-137d5a0782f8",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y",
+          "mode": "list",
+          "cachedResultName": "Emails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o0bclqZZnDDk2hsCjYquQl8JJXAbCD1Xo5NbT6Nni7Y/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "63ce1cf6-c42f-4a6c-af5d-51c5d678bec9",
+      "name": "Read Emails and Names from Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -220,
+        120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7IAactNvhd2vaOIm",
+          "name": "Yawar Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3bbb541f-aa3b-413e-93b5-208e28402f5c",
+              "leftValue": "={{ $json.rejected }}",
+              "rightValue": "={{ 0 }}",
+              "operator": {
+                "type": "array",
+                "operation": "lengthEquals",
+                "rightType": "number"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        40
+      ],
+      "id": "c7dcea0c-50a1-4ee6-9ee7-77eb2e03275a",
+      "name": "Email Sent Successfully"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Emails and Names from Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Row Numbers": {
+      "main": [
+        [
+          {
+            "node": "Filter Unsent Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Unsent Emails": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Status to Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        [
+          {
+            "node": "Email Sent Successfully",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Emails and Names from Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Add Row Numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Sent Successfully": {
+      "main": [
+        [
+          {
+            "node": "Update Status to Sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Update Status to Sent": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2c36801b-dd44-4cb3-9543-7894ec4efed5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "544b7fb69e3baa1c391f0cdb9f66b40bf236516801793afac592c02f9bf663a8"
+  },
+  "id": "HqKaSzbe8YnXSVxe",
+  "tags": []
+}
